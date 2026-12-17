@@ -19,7 +19,7 @@
 			<span class="emoji" aria-hidden="true">{PLACEHOLDER_EMOJI}</span>
 		{/if}
 	</div>
-	<figcaption>{data.name}</figcaption>
+	{#if data.name}<figcaption>{data.name}</figcaption>{/if}
 </figure>
 
 <style>

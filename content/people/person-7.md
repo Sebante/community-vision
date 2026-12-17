@@ -1,7 +1,7 @@
 ---
 # PLACEHOLDER person: replace with details supplied by the owner (real people only).
 order: 7
-name: "[Name]"
+name: ""
 # Relative to src/lib/assets/images/, e.g. "people/name.webp". Empty = emoji placeholder.
 image: ""
 ---

@@ -15,13 +15,10 @@
 </script>
 
 <Section id={section.id} theme={section.theme}>
-	<header class="intro">
-		<h2 id="{section.id}-heading">{data.heading}</h2>
-		{#if content?.html}<div class="lead">{@html content.html}</div>{/if}
-	</header>
+	<h2 id="{section.id}-heading">{data.heading}</h2>
+	{#if content?.html}<div class="lead">{@html content.html}</div>{/if}
 
 	{#if properties.length}
-		<h3>{data.propertiesHeading}</h3>
 		<ul class="row properties">
 			{#each properties as property (property.slug)}
 				<li><PropertyCard
@@ -35,7 +32,7 @@
 	{/if}
 
 	{#if people.length}
-		<h3>{data.peopleHeading}</h3>
+		<h2 class="people-heading">{data.peopleHeading}</h2>
 		<ul class="row people">
 			{#each people as person, i (person.slug)}
 				<li style:--wave={waveOffset(i)}><PersonCard {person} /></li>
@@ -45,21 +42,17 @@
 </Section>
 
 <style>
-	.intro {
+	h2 {
+		margin-bottom: 2rem;
+	}
+
+	.lead {
 		max-width: 44rem;
-		margin-bottom: 3rem;
+		margin: -1rem 0 2.5rem;
 	}
 
 	.lead :global(p) {
 		margin: 0;
-	}
-
-	h3 {
-		margin: 0 0 1.5rem;
-		font-size: var(--text-lg);
-		font-family: var(--font-extra);
-		font-weight: 500;
-		letter-spacing: 0.04em;
 	}
 
 	/* One horizontal line of cards; scrolls sideways on narrow screens instead of wrapping. */

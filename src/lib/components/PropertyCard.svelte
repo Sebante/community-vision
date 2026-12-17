@@ -34,7 +34,7 @@
 		<div class="description">{@html property.html}</div>
 		{#if data.link}
 			<a class="link" href={data.link} target="_blank" rel="noopener noreferrer">{linkLabel}</a>
-		{:else if data.detailsForSubscribers}
+		{:else if data.detailsForSubscribers && subscribersNote}
 			<p class="note">{subscribersNote}</p>
 		{/if}
 	</div>

@@ -198,6 +198,9 @@ Two sub-parts within one section:
 - **Location and listing link are for mailing-list subscribers only** (owner's decision). The repo and
   site are public, so never commit them, not even hidden. Properties set `detailsForSubscribers: true`
   and the card shows a note instead. Delivering them to subscribers is part of the mailing-list work.
+- **Headings (owner's decision):** the section has no separate title or intro. "Available Properties"
+  is its `<h2>` (above the property cards) and "Interested Community Members" is a matching `<h2>`
+  above the people. Property photos open enlarged in a `<dialog>` viewer when clicked.
 - **People currently interested:** one markdown file per person. These are real people, so use only
   information the owner supplies. Use clearly marked placeholder
   entries until then.
