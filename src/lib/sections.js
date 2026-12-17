@@ -1,0 +1,26 @@
+/**
+ * The single source of truth for the page's sections, in display order.
+ * The page and the navigation are both generated from this list.
+ *
+ * - id:        the section's anchor and URL hash (e.g. /#vision)
+ * - label:     the short nav label
+ * - component: key into src/lib/sectionComponents.js
+ * - content:   markdown file name in /content (without .md)
+ * - theme:     background treatment, see Section.svelte (image | wheat | sage | green)
+ *
+ * To reorder, add or remove a section, edit this list (plus its markdown file).
+ */
+export const sections = [
+	{ id: 'home', label: 'Home', component: 'Placeholder', content: 'hero', theme: 'image' },
+	{ id: 'vision', label: 'Vision', component: 'Placeholder', content: 'vision', theme: 'wheat' },
+	{ id: 'values', label: 'Values', component: 'Placeholder', content: 'values', theme: 'sage' },
+	{
+		id: 'properties-people',
+		label: 'Properties & People',
+		component: 'Placeholder',
+		content: 'properties-people',
+		theme: 'green'
+	},
+	{ id: 'about', label: 'About', component: 'Placeholder', content: 'about', theme: 'wheat' },
+	{ id: 'join', label: 'Join', component: 'Placeholder', content: 'join', theme: 'sage' }
+];

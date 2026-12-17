@@ -1,0 +1,290 @@
+# CLAUDE.md — Community Vision Website
+
+Instructions for Claude Code when working on this project. Read this file in full before making changes.
+
+## Project Overview
+
+A single-page website at **community-vision.org** presenting a vision for a productive, sovereign
+farming estate: an intentional community farm run by a board of joint investing and working partners
+who also live together on the estate, with a focus on intentional community culture and building a
+bright future together.
+
+The vision is initiated by **Seb True**. The site introduces the vision, explains its values and key
+aspects, shows example properties where it could be built and people currently interested, tells
+visitors about the initiator, and lets them join a mailing list to follow the project.
+
+The description above is background context for Claude only, **not site copy**. Details may change.
+**Do not write or generate any website text.** The site owner will supply the exact text for each
+section as we build it (see Content Rules).
+
+## Concept: One Page That Feels Like Many
+
+The site is a **single page** (one route) made of full-width sections. Each section should feel like
+its own "page" as the visitor scrolls: its own background colour or image, generous vertical padding,
+its own heading, and clear visual separation from its neighbours.
+
+A fixed top navigation bar lists the sections. Clicking a nav item smooth-scrolls to that section.
+
+## Build Approach — IMPORTANT
+
+We are building this **incrementally, one section at a time**, so the site owner can review and refine
+as we go.
+
+- Do **not** scaffold all sections or write all content at once.
+- First build the shell only: layout, design tokens, fonts, navigation, section wrapper, scroll
+  behaviour. Then build sections in the order below, stopping after each for review.
+- At the start of a session, confirm which section we're working on if it isn't obvious.
+- After finishing a section, stop. Don't cascade into the next one.
+- At the start of each section, ask the owner for its exact text and assets if not already provided.
+- After each section, list what is still a placeholder vs. real so it's easy to track what still
+  needs content or assets.
+
+Initial section order (the owner may add, remove or shuffle later):
+
+1. **Hero / landing** (id: `home`)
+2. **Vision** — the main purpose and vision text (id: `vision`)
+3. **Values & key aspects** of the proposed project (id: `values`)
+4. **Properties & people** — example real property listings where the community could be built, and
+   some of the people currently interested (id: `properties-people`)
+5. **About the initiator** — information and links about Seb True (id: `about`)
+6. **Join the mailing list** (id: `join`)
+
+## Tech Stack
+
+- **Framework:** SvelteKit, static site (`@sveltejs/adapter-static`), a single prerendered route.
+  No server-required features for now.
+- **Content:** Markdown files under `/content/` (no CMS yet). Copy lives in markdown, never hardcoded
+  inside components. Load it with `mdsvex`, or with `gray-matter` plus a markdown renderer, in the
+  route's `load` function.
+- **Styling:** Plain CSS / CSS Modules or Tailwind. Pick one and stay consistent (check
+  `package.json` and existing files before choosing if this isn't the first session).
+- **Images:** store in `/static/images/`, use `@sveltejs/enhanced-img` for optimisation.
+- **Fonts:** self-hosted via `@fontsource` packages (see Typography).
+- **Deployment target:** static output, assume Vercel-style hosting unless told otherwise.
+- **Language:** English.
+
+### Content structure
+
+```
+/content
+  /hero.md
+  /vision.md
+  /values.md
+  /properties-people.md      # intro text for the section
+  /properties/               # one .md file per example property
+  /people/                   # one .md file per interested person
+  /about.md
+  /join.md
+```
+
+Use frontmatter for structured fields and the markdown body for freeform copy:
+
+```md
+---
+title: "Building an Intentional Community Farm"
+byline: "A vision by Seb True"
+heroImage: "/images/hero.jpg"
+---
+
+[Subheading text to be supplied by the owner. It renders as the hero subheading.]
+```
+
+For the hero specifically: `title` is the `<h1>`, `byline` is the small context line, and the markdown
+body is the subheading paragraph. Don't use a `subtitle` field for the byline.
+
+### Sections config (make reordering easy)
+
+The owner expects to add or shuffle sections later. Define the section list **once**, in a single file
+such as `src/lib/sections.js`:
+
+```js
+export const sections = [
+  { id: 'home', label: 'Home', component: 'Hero', content: 'hero' },
+  { id: 'vision', label: 'Vision', component: 'Vision', content: 'vision' },
+  // ...
+];
+```
+
+`+page.svelte` renders sections by iterating this array, and the nav is generated from the same
+array. Reordering, adding or removing a section should mean editing this one file (plus its
+markdown), never hunting through templates. Nav labels are short; the section `id` is the URL hash.
+
+### Designed for future growth
+
+Keep components small and content-driven so that later we can:
+
+- Swap markdown for a headless CMS with minimal refactor.
+- Add server routes (e.g. `+server.js` for the mailing-list endpoint) without restructuring the site.
+- Split a section out into its own route (`export const prerender = false` where needed) if the single
+  page grows too large.
+
+Don't over-engineer now. Just avoid decisions that make these changes painful (no hardcoded content in
+markup, no hardcoded hex values or font names in components).
+
+## Navigation & Scroll Behaviour
+
+- **Fixed top bar**, transparent over the hero, switching to a **solid background** once the visitor
+  scrolls past the hero (use an `IntersectionObserver` or scroll threshold, not a heavy scroll listener).
+- Nav links are real anchors (`<a href="#vision">`) so they work without JavaScript, are keyboard
+  accessible and are shareable. Enhance with smooth scrolling.
+- Smooth scroll via CSS `scroll-behavior: smooth`, disabled under `prefers-reduced-motion: reduce`.
+- Give every section `scroll-margin-top` equal to the fixed nav height so headings aren't hidden
+  behind the bar.
+- **Highlight the active section** in the nav as the visitor scrolls (`IntersectionObserver`).
+- Update the URL hash as the active section changes using `history.replaceState` (no history spam),
+  and support deep links such as `community-vision.org/#values`.
+- **Mobile:** collapse the nav into an accessible hamburger menu (proper `aria-expanded`, focus
+  handling, closes on link click).
+- The hero uses `100svh` so mobile browser chrome doesn't cut it off, and includes a scroll-down
+  chevron that scrolls to the next section.
+- SEO and accessibility for a single-page site: exactly one `<h1>` (in the hero), an `<h2>` per section,
+  landmark elements (`<header>`, `<nav>`, `<main>`, `<section aria-labelledby=...>`), meta description
+  and Open Graph tags, canonical URL `https://community-vision.org`.
+
+## Section Notes
+
+### 1. Hero / landing
+- Full-bleed background photograph (placeholder until a real image is supplied), white text, nav
+  transparent on top.
+- Three text elements, in this order:
+  1. `<h1>` heading: **"Building an Intentional Community Farm"**
+  2. **Byline** (context line, not a subheading): **"A vision by Seb True"**. It tells visitors whose
+     vision this is. Style it as a **subtle, small-caps eyebrow**, visually lighter than both the
+     heading and the subheading:
+     - Font: `--font-extra` (DM Sans), uppercase, about 13-14px, wide letter-spacing (around
+       `0.15em`), regular weight.
+     - Colour: white at roughly 80% opacity. Keep it quiet; it must never compete with the heading.
+     - Accent: a short, thin line (about 40px wide, 1-2px tall) in `--color-sunrise`, sitting beside
+       the text (inline, before it) or just above it. Keep the line subtle too.
+     - Optional: "Seb True" may be one weight heavier than "A vision by", so the name is what the eye
+       catches. Only do this if it still looks understated.
+     - Legibility: rely on the hero's dark overlay (or a soft text shadow) so it stays readable over
+       bright sky. Check contrast on mobile as well as desktop.
+     - Implement it as a reusable class or component (e.g. `.eyebrow`) rather than one-off styles.
+  3. **Subheading:** a short paragraph of **two or three sentences** that introduces the project in a
+     little more detail. This is the real subheading, so it should be noticeably larger and more
+     prominent than body text, but clearly secondary to the `<h1>`.
+- The subheading wording will be **supplied by the owner**. Do not draft it. Until it arrives, leave
+  a clearly marked empty placeholder (e.g. `[Subheading text to be supplied]`) and design the layout
+  for roughly two or three sentences so the hero stays uncluttered.
+- Scroll-down chevron.
+- Optionally a compact mailing-list signup (email field + button) directly in the hero, reusing the
+  same signup component as the Join section. Don't duplicate the logic.
+
+### 2. Vision
+The main purpose and vision text, **supplied by the owner**. Do not draft it. Build the layout and
+leave a marked placeholder until the text arrives.
+
+### 3. Values & key aspects
+The values and key features of the proposed project, presented as a scannable set of cards or
+blocks, each with a short title and text. The owner will supply the exact titles and wording and the
+number of items. Do not invent, suggest or fill in values; build a flexible layout that works for any
+number of items and use marked placeholders until the content is supplied.
+
+### 4. Properties & people
+Two sub-parts within one section:
+- **Example properties:** real listings where the community could be built. One markdown file per
+  property (title, location, short description, image, link to the original listing). Never invent
+  listings, prices, sizes or addresses; use `[placeholder]` values until the owner provides real ones.
+  Link out to the original listing, and don't copy listing photos or text without the owner confirming
+  they have permission.
+- **People currently interested:** one markdown file per person. These are real people, so use only
+  information the owner supplies. Use clearly marked placeholder
+  entries until then.
+
+### 5. About the initiator
+Information and links about Seb True. Use placeholders such as `[bio]` and `[link]`. Never invent
+biography details or URLs.
+
+### 6. Join the mailing list
+An email signup form. The mailing-list provider has **not been chosen yet**:
+- Build the form UI and client-side validation only, with a clearly marked stub for submission.
+- Don't wire up or invent any provider account, API key or endpoint. When chosen, the likely approach is
+  a `+server.js` endpoint or the provider's embed/form action.
+- Build clear success and error states, but ask the owner for the wording (heading, button label,
+  privacy note, confirmation and error messages). Until supplied, use minimal marked placeholders
+  such as `[Button label]`.
+
+## Typography (PROPOSED — awaiting owner approval)
+
+The owner asked for options based on the vision. This is a proposal; confirm or replace before
+building the shell. Expose fonts as CSS variables and reference only the variables in components.
+
+| Role | Font | Usage |
+|---|---|---|
+| Title font | **Fraunces** | Headings, hero title (warm, characterful serif) |
+| Text font | **Inter** | Body copy |
+| Extra font | **DM Sans** | Nav, buttons, labels, small/meta text |
+
+Self-host via `@fontsource/fraunces`, `@fontsource/inter`, `@fontsource/dm-sans`, imported once in the
+root `+layout.svelte`:
+
+```svelte
+<script>
+  import '@fontsource/fraunces/400.css';
+  import '@fontsource/fraunces/700.css';
+  import '@fontsource/inter';
+  import '@fontsource/dm-sans';
+</script>
+```
+
+```css
+:root {
+  --font-title: 'Fraunces', serif;
+  --font-text: 'Inter', sans-serif;
+  --font-extra: 'DM Sans', sans-serif;
+}
+```
+
+## Color Palette (PROPOSED — awaiting owner approval)
+
+Earthy and grounded for a working farm, with one bright accent for the "bright future" theme. Define
+as CSS custom properties (e.g. `src/app.css`) and never hardcode hex values in components.
+
+| Name | Hex | Suggested use |
+|---|---|---|
+| Wheat | `#f4ecd8` | Light section backgrounds |
+| Sage | `#a9b78f` | Secondary backgrounds, accents |
+| Stone | `#8c8a84` | Muted text, borders, dividers |
+| Field green | `#34532f` | Primary accent, buttons, links |
+| Soil | `#3a2a1c` | Primary text and headings on light backgrounds |
+| Sunrise | `#e3a336` | Sparing highlight: key buttons, active nav item |
+
+```css
+:root {
+  --color-wheat: #f4ecd8;
+  --color-sage: #a9b78f;
+  --color-stone: #8c8a84;
+  --color-field-green: #34532f;
+  --color-soil: #3a2a1c;
+  --color-sunrise: #e3a336;
+}
+```
+
+Alternate section backgrounds (wheat, sage, field green, wheat...) so each section reads as a distinct
+"page". Check text contrast (WCAG AA) on every background/text pairing, especially Sunrise and Stone.
+Hero text is white over the photo, with a subtle dark overlay for legibility.
+
+## Content Rules
+
+**Claude must not generate any website text.** The owner will supply the exact wording for each
+section as we build it, and that wording must be used as given: no rewriting, polishing, shortening,
+expanding or "improving" unless asked. This covers headings, paragraphs, card text, button labels,
+form messages, meta descriptions and Open Graph text. The only exact text supplied so far is the hero
+`<h1>` and byline.
+
+Where content hasn't been supplied yet:
+- Leave a short, clearly marked bracketed placeholder (e.g. `[Vision text to be supplied]`) that is
+  easy to find and swap. Never write plausible-sounding filler or lorem ipsum.
+- Ask the owner for the text when starting a section if it hasn't been provided.
+- Use placeholder imagery only when no real photo exists, and flag it in your response.
+- Never invent specific facts: names, dates, prices, addresses, biographies, testimonials, URLs.
+- No design mockup exists yet for this project, so follow this file and ask before making big visual
+  decisions that aren't covered here.
+
+## Working Agreement
+
+- Before starting a section, briefly restate your understanding of its purpose and check any genuinely
+  ambiguous assumptions.
+- Keep components small and reusable (`Nav`, `Section`, `Hero`, `MailingListForm`, `Footer`).
+- Keep the site fast: optimised images, minimal JavaScript, no large dependencies for simple effects.
