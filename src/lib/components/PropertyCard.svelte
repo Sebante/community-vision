@@ -1,11 +1,12 @@
 <script>
 	import { contentImage } from '#lib/images.js';
+	import ImageViewer from './ImageViewer.svelte';
 
 	/** Shown in place of a property photo until one is supplied. */
 	const PLACEHOLDER_EMOJI = '🏡';
 
-	/** @type {{ property: { data: Record<string, any>, html: string }, linkLabel?: string, subscribersNote?: string }} */
-	let { property, linkLabel, subscribersNote } = $props();
+	/** @type {{ property: { data: Record<string, any>, html: string }, linkLabel?: string, subscribersNote?: string, closeLabel?: string }} */
+	let { property, linkLabel, subscribersNote, closeLabel = '' } = $props();
 
 	const data = $derived(property.data);
 	const picture = $derived(contentImage(data.image));
@@ -15,11 +16,12 @@
 <article class="card">
 	<div class="media">
 		{#if picture}
-			<enhanced:img
-				src={picture}
+			<ImageViewer
+				{picture}
 				alt={data.imageAlt ?? ''}
-				sizes="(min-width: 60em) 22rem, 80vw"
-				loading="lazy"
+				label={data.title}
+				{closeLabel}
+				thumbSizes="(min-width: 60em) 22rem, 80vw"
 			/>
 		{:else}
 			<span class="emoji" aria-hidden="true">{PLACEHOLDER_EMOJI}</span>
@@ -62,17 +64,6 @@
 		border-radius: 0.75rem 0.75rem 0 0;
 	}
 
-	.media :global(picture) {
-		display: block;
-		width: 100%;
-		height: 100%;
-	}
-
-	.media :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
 
 	.emoji {
 		font-size: 4rem;

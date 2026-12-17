@@ -28,6 +28,7 @@
 						{property}
 						linkLabel={data.listingLinkLabel}
 						subscribersNote={data.subscribersNote}
+						closeLabel={data.viewerCloseLabel}
 					/></li>
 			{/each}
 		</ul>
