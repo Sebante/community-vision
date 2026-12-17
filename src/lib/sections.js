@@ -21,6 +21,6 @@ export const sections = [
 		content: 'properties-people',
 		theme: 'green'
 	},
-	{ id: 'about', label: 'About', component: 'Placeholder', content: 'about', theme: 'wheat' },
+	{ id: 'about', label: 'About', component: 'Story', content: 'about', theme: 'wheat' },
 	{ id: 'join', label: 'Join', component: 'Placeholder', content: 'join', theme: 'sage' }
 ];
