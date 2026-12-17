@@ -205,12 +205,19 @@ Two sub-parts within one section:
   information the owner supplies. Use clearly marked placeholder
   entries until then.
 
-### 5. About the initiator
-Information and links about Seb True. Use placeholders such as `[bio]` and `[link]`. Never invent
-biography details or URLs.
+### 5. About the initiator → the project's story (owner's decision)
+Instead of a conventional About, this section introduces **how the project came to be**, as a short
+teaser for a full-length article series hosted on **Substack** (Substack holds the articles only):
+- Heading and nav label: to be supplied by the owner.
+- A short opening (two or three paragraphs, owner's words), optionally beside Seb's headshot.
+- The series as a list of small cards (part number, title, one line, link to that Substack post),
+  one markdown file per part so new parts are easy to add.
+- One clear button linking to the full series on Substack (wording from the owner).
+Use placeholders such as `[bio]` and `[link]` until supplied. Never invent biography details or URLs.
 
 ### 6. Join the mailing list
-An email signup form. The mailing-list provider has **not been chosen yet**:
+An email signup form. The mailing list is **separate from Substack** (owner's decision); the provider
+has **not been chosen yet** (e.g. Buttondown or Kit, which allow a custom form in the site's style):
 - Build the form UI and client-side validation only, with a clearly marked stub for submission.
 - Don't wire up or invent any provider account, API key or endpoint. When chosen, the likely approach is
   a `+server.js` endpoint or the provider's embed/form action.
