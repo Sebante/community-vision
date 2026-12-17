@@ -26,9 +26,14 @@
 <Nav {sections} menuLabel={site.menuButtonLabel} />
 
 <main>
-	{#each sections as section (section.id)}
+	{#each sections as section, i (section.id)}
 		{@const Component = sectionComponents[section.component]}
-		<Component {section} content={data.content[section.content]} allContent={data.content} />
+		<Component
+			{section}
+			content={data.content[section.content]}
+			allContent={data.content}
+			next={sections[i + 1]}
+		/>
 	{/each}
 	<div id="page-end" aria-hidden="true"></div>
 </main>

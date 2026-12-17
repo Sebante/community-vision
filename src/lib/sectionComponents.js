@@ -1,3 +1,4 @@
+import Hero from './components/Hero.svelte';
 import PlaceholderSection from './components/PlaceholderSection.svelte';
 
 /**
@@ -5,5 +6,6 @@ import PlaceholderSection from './components/PlaceholderSection.svelte';
  * Each real section component is added here as it is built.
  */
 export const sectionComponents = {
+	Hero,
 	Placeholder: PlaceholderSection
 };

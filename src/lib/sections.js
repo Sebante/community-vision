@@ -11,7 +11,7 @@
  * To reorder, add or remove a section, edit this list (plus its markdown file).
  */
 export const sections = [
-	{ id: 'home', label: 'Home', component: 'Placeholder', content: 'hero', theme: 'image' },
+	{ id: 'home', label: 'Home', component: 'Hero', content: 'hero', theme: 'image' },
 	{ id: 'vision', label: 'Vision', component: 'Placeholder', content: 'vision', theme: 'wheat' },
 	{ id: 'values', label: 'Values', component: 'Placeholder', content: 'values', theme: 'sage' },
 	{

@@ -4,10 +4,11 @@
 	 * `theme` picks the background: image (dark, for photo backgrounds) | wheat | sage | green.
 	 * `full` makes the section at least one viewport tall (used by the hero).
 	 */
-	let { id, headingId = `${id}-heading`, theme = 'wheat', full = false, children } = $props();
+	let { id, headingId = `${id}-heading`, theme = 'wheat', full = false, background, children } = $props();
 </script>
 
 <section {id} aria-labelledby={headingId} class="section theme-{theme}" class:full>
+	{@render background?.()}
 	<div class="container">
 		{@render children?.()}
 	</div>
@@ -23,6 +24,7 @@
 	}
 
 	.full {
+		overflow: hidden;
 		min-height: 100vh;
 		min-height: 100svh;
 		display: flex;
