@@ -6,4 +6,4 @@ heroImage: ""
 heroImageAlt: ""
 ---
 
-A productive farming estate running on sovereign tech, with healing biotope elements, inspired by Tamera. Soil care, animal care, human care.
+A productive farming estate running on sovereign tech, with healing biotope elements inspired by Tamera. Soil care, animal care, human care.

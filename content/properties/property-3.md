@@ -1,0 +1,14 @@
+---
+# PLACEHOLDER property: replace with a real listing supplied by the owner.
+order: 3
+title: "[Property name]"
+location: "[Location]"
+# Path under /static, e.g. "/images/properties/name.jpg". Empty = emoji placeholder.
+# Only use listing photos the owner has permission to use.
+image: ""
+imageAlt: ""
+# URL of the original listing. Empty = no link shown.
+link: ""
+---
+
+[Short description to be supplied]

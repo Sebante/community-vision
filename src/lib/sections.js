@@ -17,7 +17,7 @@ export const sections = [
 	{
 		id: 'properties-people',
 		label: 'Properties & People',
-		component: 'Placeholder',
+		component: 'PropertiesPeople',
 		content: 'properties-people',
 		theme: 'green'
 	},
