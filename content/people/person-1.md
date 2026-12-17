@@ -3,5 +3,5 @@
 order: 1
 name: "[Name]"
 # Relative to src/lib/assets/images/, e.g. "people/name.webp". Empty = emoji placeholder.
-image: ""
+image: "people/person-1.webp"
 ---
