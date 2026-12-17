@@ -76,20 +76,20 @@
 
 	.hero-content {
 		position: relative;
-		max-width: 64rem;
+		max-width: 48rem;
 		margin-inline: auto;
 		text-align: center;
 		text-shadow: 0 1px 12px rgb(0 0 0 / 0.25);
 	}
 
 	h1 {
-		margin-bottom: 1.25rem;
+		margin-bottom: 1rem;
 		text-wrap: balance;
 	}
 
 	.hero-content :global(.eyebrow) {
 		justify-content: center;
-		margin-bottom: 1.75rem;
+		margin-bottom: 1.25rem;
 	}
 
 	.subheading {

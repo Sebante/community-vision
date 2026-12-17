@@ -166,6 +166,9 @@ markup, no hardcoded hex values or font names in components).
   3. **Subheading:** a short paragraph of **two or three sentences** that introduces the project in a
      little more detail. This is the real subheading, so it should be noticeably larger and more
      prominent than body text, but clearly secondary to the `<h1>`.
+- **Sizes (owner's decision):** the owner asked for a restrained hero. The `<h1>` is about 30px on
+  desktop (`--text-h1`) and the subheading is body size (`--text-subheading`). Don't enlarge them
+  without asking.
 - The subheading wording will be **supplied by the owner**. Do not draft it. Until it arrives, leave
   a clearly marked empty placeholder (e.g. `[Subheading text to be supplied]`) and design the layout
   for roughly two or three sentences so the hero stays uncluttered.
