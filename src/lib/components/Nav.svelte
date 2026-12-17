@@ -10,8 +10,8 @@
 	let open = $state(false);
 	let enhanced = $state(false);
 
-	/** @type {HTMLElement} */
-	let header;
+	/** @type {HTMLDivElement} */
+	let topSentinel;
 	/** @type {HTMLButtonElement} */
 	let toggle;
 	/** @type {HTMLUListElement} */
@@ -41,7 +41,6 @@
 
 	onMount(() => {
 		enhanced = true;
-		const navHeight = header.offsetHeight;
 
 		// Arriving via a deep link (e.g. /#values): don't rewrite the hash until we've got there.
 		let pendingTarget = location.hash.slice(1) || null;
@@ -57,13 +56,10 @@
 			updateHash(id);
 		}
 
-		// Nav turns solid once the first (hero) section has scrolled out from under it.
-		const hero = document.getElementById(sections[0]?.id);
-		const heroObserver = new IntersectionObserver(
-			([entry]) => (solid = !entry.isIntersecting),
-			{ rootMargin: `-${navHeight + 1}px 0px 0px 0px` }
-		);
-		if (hero) heroObserver.observe(hero);
+		// Nav is transparent at the very top of the page and turns solid as soon as the visitor
+		// scrolls, so content never slides under see-through links.
+		const topObserver = new IntersectionObserver(([entry]) => (solid = !entry.isIntersecting));
+		topObserver.observe(topSentinel);
 
 		// Active section: the last one whose top has passed 45% of the viewport height, or the
 		// last section once the page end is in view (a short last section may never reach that
@@ -98,7 +94,7 @@
 
 		return () => {
 			clearTimeout(pendingTimeout);
-			heroObserver.disconnect();
+			topObserver.disconnect();
 			spy.disconnect();
 			endObserver.disconnect();
 			desktop.removeEventListener('change', onChange);
@@ -108,7 +104,9 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<header bind:this={header} class="site-header" class:solid={solid || open} class:enhanced>
+<div class="top-sentinel" bind:this={topSentinel} aria-hidden="true"></div>
+
+<header class="site-header" class:solid={solid || open} class:enhanced>
 	<div class="container bar">
 		<button
 			bind:this={toggle}
@@ -139,6 +137,15 @@
 </header>
 
 <style>
+	.top-sentinel {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 1px;
+		height: 8px;
+		pointer-events: none;
+	}
+
 	.site-header {
 		position: fixed;
 		inset: 0 0 auto;

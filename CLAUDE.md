@@ -123,8 +123,10 @@ markup, no hardcoded hex values or font names in components).
 
 ## Navigation & Scroll Behaviour
 
-- **Fixed top bar**, transparent over the hero, switching to a **solid background** once the visitor
-  scrolls past the hero (use an `IntersectionObserver` or scroll threshold, not a heavy scroll listener).
+- **Fixed top bar**, transparent at the very top of the page (over the hero), switching to a **solid
+  background** as soon as the visitor starts scrolling, so content never slides under see-through links
+  (owner's decision; uses an `IntersectionObserver` on a top-of-page sentinel, not a scroll listener).
+- Nav links are centred and equally spaced, with no site name or logo in the bar (owner's decision).
 - Nav links are real anchors (`<a href="#vision">`) so they work without JavaScript, are keyboard
   accessible and are shareable. Enhance with smooth scrolling.
 - Smooth scroll via CSS `scroll-behavior: smooth`, disabled under `prefers-reduced-motion: reduce`.
