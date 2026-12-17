@@ -1,6 +1,6 @@
 ---
 order: 1
-title: "[Property name]"
+title: "Property 1 - The Winery"
 # Location and listing link are deliberately NOT stored here: the owner shares them only with
 # mailing-list subscribers, and this repository and site are public.
 location: ""
