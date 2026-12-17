@@ -10,7 +10,11 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter(),
+			paths: {
+				// Set by the GitHub Pages workflow: "/community-vision" on github.io, "" on a custom domain.
+				base: process.env.BASE_PATH ?? ''
+			}
 		})
 	]
 });
