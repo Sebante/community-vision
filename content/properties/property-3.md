@@ -1,14 +1,17 @@
 ---
-# PLACEHOLDER property: replace with a real listing supplied by the owner.
 order: 3
-title: "[Property name]"
-location: "[Location]"
-# Relative to src/lib/assets/images/, e.g. "properties/name.webp". Empty = emoji placeholder.
-# Only use listing photos the owner has permission to use.
-image: ""
-imageAlt: ""
-# URL of the original listing. Empty = no link shown.
+title: "Property 3 - The Huge Estate"
+# Location and listing link are deliberately NOT stored here: the owner shares them only with
+# mailing-list subscribers, and this repository and site are public.
+location: ""
 link: ""
+detailsForSubscribers: true
+price: "€599,000"
+size: "56 ha"
+# Relative to src/lib/assets/images/. The owner confirmed permission to use this map; its river name,
+# place names and spot heights were blurred so they don't reveal the location.
+image: "properties/property-3.webp"
+imageAlt: ""
 ---
 
-[Short description to be supplied]
+2 large stone houses, a stone cave temple, 2km of river frontage
