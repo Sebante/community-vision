@@ -3,7 +3,7 @@
 heading: "Available Properties"
 # Shown under the heading, followed by a link that scrolls to the mailing-list signup.
 subheading: "Three properties that inspire me."
-detailsLinkLabel: "Get the full details."
+detailsLinkLabel: "Get the full details by email"
 # Section id the link scrolls to (see src/lib/sections.js).
 detailsLinkTarget: "join"
 # Heading above the people cards.
