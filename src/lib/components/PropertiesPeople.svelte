@@ -24,7 +24,11 @@
 		<h3>{data.propertiesHeading}</h3>
 		<ul class="row properties">
 			{#each properties as property (property.slug)}
-				<li><PropertyCard {property} linkLabel={data.listingLinkLabel} /></li>
+				<li><PropertyCard
+						{property}
+						linkLabel={data.listingLinkLabel}
+						subscribersNote={data.subscribersNote}
+					/></li>
 			{/each}
 		</ul>
 	{/if}
@@ -82,6 +86,7 @@
 	}
 
 	.properties > li {
+		container-type: inline-size;
 		width: min(20rem, 80vw);
 	}
 

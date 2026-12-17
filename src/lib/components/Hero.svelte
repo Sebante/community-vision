@@ -1,20 +1,22 @@
 <script>
-	import { asset } from '$app/paths';
+	import { contentImage } from '#lib/images.js';
 	import Section from './Section.svelte';
 
 	/** @type {{ section: { id: string }, content?: { data: Record<string, any>, html: string }, next?: { id: string, label: string } }} */
 	let { section, content, next } = $props();
 
 	const data = $derived(content?.data ?? {});
+	const picture = $derived(contentImage(data.heroImage));
 </script>
 
 <Section id={section.id} theme="image" full>
 	{#snippet background()}
-		{#if data.heroImage}
-			<img
+		{#if picture}
+			<enhanced:img
 				class="hero-image"
-				src={asset(data.heroImage)}
+				src={picture}
 				alt={data.heroImageAlt ?? ''}
+				sizes="100vw"
 				fetchpriority="high"
 			/>
 		{:else}
@@ -48,7 +50,8 @@
 </Section>
 
 <style>
-	.hero-image {
+	.hero-image,
+	:global(.hero-image img) {
 		position: absolute;
 		inset: 0;
 		width: 100%;

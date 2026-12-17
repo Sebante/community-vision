@@ -1,7 +1,7 @@
 ---
 title: "Building an Intentional Community Farm"
 byline: "A vision by Seb True"
-# Path under /static, e.g. "/images/hero.jpg". Empty = placeholder background.
+# Relative to src/lib/assets/images/, e.g. "hero.webp". Empty = placeholder background.
 heroImage: ""
 heroImageAlt: ""
 ---

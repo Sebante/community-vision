@@ -1,5 +1,5 @@
 <script>
-	import { asset } from '$app/paths';
+	import { contentImage } from '#lib/images.js';
 
 	/** Shown in place of a headshot until one is supplied. */
 	const PLACEHOLDER_EMOJI = '🙂';
@@ -8,12 +8,13 @@
 	let { person } = $props();
 
 	const data = $derived(person.data);
+	const picture = $derived(contentImage(data.image));
 </script>
 
 <figure class="person">
 	<div class="photo">
-		{#if data.image}
-			<img src={asset(data.image)} alt="" loading="lazy" />
+		{#if picture}
+			<enhanced:img src={picture} alt="" sizes="8rem" loading="lazy" />
 		{:else}
 			<span class="emoji" aria-hidden="true">{PLACEHOLDER_EMOJI}</span>
 		{/if}
@@ -43,7 +44,7 @@
 		box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
 	}
 
-	.photo img {
+	.photo :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

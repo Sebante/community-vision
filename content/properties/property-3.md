@@ -3,7 +3,7 @@
 order: 3
 title: "[Property name]"
 location: "[Location]"
-# Path under /static, e.g. "/images/properties/name.jpg". Empty = emoji placeholder.
+# Relative to src/lib/assets/images/, e.g. "properties/name.webp". Empty = emoji placeholder.
 # Only use listing photos the owner has permission to use.
 image: ""
 imageAlt: ""

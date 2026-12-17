@@ -58,7 +58,9 @@ Initial section order (the owner may add, remove or shuffle later):
   route's `load` function.
 - **Styling:** Plain CSS / CSS Modules or Tailwind. Pick one and stay consistent (check
   `package.json` and existing files before choosing if this isn't the first session).
-- **Images:** store in `/static/images/`, use `@sveltejs/enhanced-img` for optimisation.
+- **Images:** store content images in `src/lib/assets/images/` (enhanced-img can only optimise files
+  there, not in `/static`). Markdown refers to them relative to that folder, e.g.
+  `image: "properties/farm.webp"`; `src/lib/images.js` resolves them for `<enhanced:img>`.
 - **Fonts:** self-hosted via `@fontsource` packages (see Typography).
 - **Deployment target:** static output, assume Vercel-style hosting unless told otherwise.
 - **Language:** English.
@@ -193,6 +195,9 @@ Two sub-parts within one section:
   listings, prices, sizes or addresses; use `[placeholder]` values until the owner provides real ones.
   Link out to the original listing, and don't copy listing photos or text without the owner confirming
   they have permission.
+- **Location and listing link are for mailing-list subscribers only** (owner's decision). The repo and
+  site are public, so never commit them, not even hidden. Properties set `detailsForSubscribers: true`
+  and the card shows a note instead. Delivering them to subscribers is part of the mailing-list work.
 - **People currently interested:** one markdown file per person. These are real people, so use only
   information the owner supplies. Use clearly marked placeholder
   entries until then.
