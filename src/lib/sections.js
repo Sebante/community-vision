@@ -14,13 +14,8 @@ export const sections = [
 	{ id: 'home', label: 'Home', component: 'Hero', content: 'hero', theme: 'image' },
 	{ id: 'vision', label: 'Vision', component: 'Placeholder', content: 'vision', theme: 'wheat' },
 	{ id: 'values', label: 'Values', component: 'Placeholder', content: 'values', theme: 'sage' },
-	{
-		id: 'properties-people',
-		label: 'Properties & People',
-		component: 'PropertiesPeople',
-		content: 'properties-people',
-		theme: 'green'
-	},
+	{ id: 'properties', label: 'Properties', component: 'Properties', content: 'properties', theme: 'green' },
+	{ id: 'people', label: 'People', component: 'People', content: 'people', theme: 'sage' },
 	{ id: 'about', label: 'About', component: 'Story', content: 'about', theme: 'wheat' },
 	{ id: 'join', label: 'Join', component: 'Placeholder', content: 'join', theme: 'sage' }
 ];

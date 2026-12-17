@@ -1,6 +1,7 @@
 import Hero from './components/Hero.svelte';
 import PlaceholderSection from './components/PlaceholderSection.svelte';
-import PropertiesPeople from './components/PropertiesPeople.svelte';
+import People from './components/People.svelte';
+import Properties from './components/Properties.svelte';
 import Story from './components/Story.svelte';
 
 /**
@@ -9,7 +10,8 @@ import Story from './components/Story.svelte';
  */
 export const sectionComponents = {
 	Hero,
-	PropertiesPeople,
+	Properties,
+	People,
 	Story,
 	Placeholder: PlaceholderSection
 };

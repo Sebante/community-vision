@@ -44,10 +44,12 @@ Initial section order (the owner may add, remove or shuffle later):
 1. **Hero / landing** (id: `home`)
 2. **Vision** — the main purpose and vision text (id: `vision`)
 3. **Values & key aspects** of the proposed project (id: `values`)
-4. **Properties & people** — example real property listings where the community could be built, and
-   some of the people currently interested (id: `properties-people`)
-5. **About the initiator** — information and links about Seb True (id: `about`)
-6. **Join the mailing list** (id: `join`)
+4. **Properties** — example real property listings where the community could be built (id: `properties`)
+5. **People** — some of the people currently interested (id: `people`)
+   (Owner's decision: these were one "Properties & People" section; now two sections, each with its
+   own nav item.)
+6. **About the initiator** — information and links about Seb True (id: `about`)
+7. **Join the mailing list** (id: `join`)
 
 ## Tech Stack
 
@@ -72,7 +74,8 @@ Initial section order (the owner may add, remove or shuffle later):
   /hero.md
   /vision.md
   /values.md
-  /properties-people.md      # intro text for the section
+  /properties.md             # Properties section heading, subheading, labels
+  /people.md                 # People section heading
   /properties/               # one .md file per example property
   /people/                   # one .md file per interested person
   /about.md
@@ -188,8 +191,7 @@ blocks, each with a short title and text. The owner will supply the exact titles
 number of items. Do not invent, suggest or fill in values; build a flexible layout that works for any
 number of items and use marked placeholders until the content is supplied.
 
-### 4. Properties & people
-Two sub-parts within one section:
+### 4–5. Properties, and People (two separate sections, owner's decision)
 - **Example properties:** real listings where the community could be built. One markdown file per
   property (title, location, short description, image, link to the original listing). Never invent
   listings, prices, sizes or addresses; use `[placeholder]` values until the owner provides real ones.
@@ -198,9 +200,10 @@ Two sub-parts within one section:
 - **Location and listing link are for mailing-list subscribers only** (owner's decision). The repo and
   site are public, so never commit them, not even hidden. Properties set `detailsForSubscribers: true`
   and the card shows a note instead. Delivering them to subscribers is part of the mailing-list work.
-- **Headings (owner's decision):** the section has no separate title or intro. "Available Properties"
-  is its `<h2>` (above the property cards) and "Interested Community Members" is a matching `<h2>`
-  above the people. Property photos open enlarged in a `<dialog>` viewer when clicked.
+- **Headings (owner's decision):** Properties' `<h2>` is "Available Properties", followed by the
+  subheading "Three properties that inspire me." and a link, "Get the full details by email", that
+  scrolls to the Join section. People's `<h2>` is "Interested Community Members". Property photos open
+  enlarged in a `<dialog>` viewer when clicked.
 - **People currently interested:** one markdown file per person. These are real people, so use only
   information the owner supplies. Use clearly marked placeholder
   entries until then.
