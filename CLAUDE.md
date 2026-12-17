@@ -212,17 +212,17 @@ building the shell. Expose fonts as CSS variables and reference only the variabl
 
 | Role | Font | Usage |
 |---|---|---|
-| Title font | **Fraunces** | Headings, hero title (warm, characterful serif) |
+| Title font | **Source Serif 4** | Headings, hero title (clean, professional serif; replaced Fraunces at the owner's request) |
 | Text font | **Inter** | Body copy |
 | Extra font | **DM Sans** | Nav, buttons, labels, small/meta text |
 
-Self-host via `@fontsource/fraunces`, `@fontsource/inter`, `@fontsource/dm-sans`, imported once in the
+Self-host via `@fontsource/source-serif-4`, `@fontsource/inter`, `@fontsource/dm-sans`, imported once in the
 root `+layout.svelte`:
 
 ```svelte
 <script>
-  import '@fontsource/fraunces/400.css';
-  import '@fontsource/fraunces/700.css';
+  import '@fontsource/source-serif-4/400.css';
+  import '@fontsource/source-serif-4/600.css';
   import '@fontsource/inter';
   import '@fontsource/dm-sans';
 </script>
@@ -230,7 +230,7 @@ root `+layout.svelte`:
 
 ```css
 :root {
-  --font-title: 'Fraunces', serif;
+  --font-title: 'Source Serif 4', serif;
   --font-text: 'Inter', sans-serif;
   --font-extra: 'DM Sans', sans-serif;
 }

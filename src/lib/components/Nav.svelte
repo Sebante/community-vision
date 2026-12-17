@@ -2,8 +2,8 @@
 	import { onMount, tick } from 'svelte';
 	import { replaceState } from '$app/navigation';
 
-	/** @type {{ sections: { id: string, label: string }[], siteName: string, menuLabel: string }} */
-	let { sections, siteName, menuLabel } = $props();
+	/** @type {{ sections: { id: string, label: string }[], menuLabel: string }} */
+	let { sections, menuLabel } = $props();
 
 	let active = $state(sections[0]?.id);
 	let solid = $state(false);
@@ -61,7 +61,7 @@
 		const hero = document.getElementById(sections[0]?.id);
 		const heroObserver = new IntersectionObserver(
 			([entry]) => (solid = !entry.isIntersecting),
-			{ rootMargin: `-${navHeight}px 0px 0px 0px` }
+			{ rootMargin: `-${navHeight + 1}px 0px 0px 0px` }
 		);
 		if (hero) heroObserver.observe(hero);
 
@@ -110,8 +110,6 @@
 
 <header bind:this={header} class="site-header" class:solid={solid || open} class:enhanced>
 	<div class="container bar">
-		<a class="brand" href="#{sections[0]?.id}">{siteName}</a>
-
 		<button
 			bind:this={toggle}
 			class="menu-toggle"
@@ -166,17 +164,10 @@
 	.bar {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: center;
 		flex-wrap: wrap;
 		min-height: var(--nav-height);
 		gap: 0 1.5rem;
-	}
-
-	.brand {
-		font-family: var(--font-title);
-		font-weight: 700;
-		font-size: var(--text-lg);
-		text-decoration: none;
 	}
 
 	ul {
@@ -185,7 +176,8 @@
 		padding: 0;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25rem 1.75rem;
+		justify-content: center;
+		gap: 0.25rem 3rem;
 		font-family: var(--font-extra);
 		font-size: var(--text-sm);
 		letter-spacing: 0.04em;
@@ -265,6 +257,10 @@
 	}
 
 	@media (max-width: 59.99em) {
+		.enhanced .bar {
+			justify-content: flex-end;
+		}
+
 		.enhanced .menu-toggle {
 			display: block;
 		}
@@ -276,6 +272,7 @@
 		.enhanced ul {
 			display: none;
 			flex-direction: column;
+			align-items: center;
 			padding-block: 0.5rem 1.25rem;
 			font-size: var(--text-base);
 		}

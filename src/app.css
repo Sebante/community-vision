@@ -14,7 +14,7 @@
 	--color-overlay: rgb(20 14 8 / 0.45);
 
 	/* Typography */
-	--font-title: 'Fraunces', serif;
+	--font-title: 'Source Serif 4', serif;
 	--font-text: 'Inter', sans-serif;
 	--font-extra: 'DM Sans', sans-serif;
 
@@ -62,7 +62,7 @@ h2,
 h3,
 h4 {
 	font-family: var(--font-title);
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.15;
 	margin: 0 0 0.5em;
 }

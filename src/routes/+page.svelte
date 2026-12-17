@@ -23,7 +23,7 @@
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
-<Nav {sections} siteName={site.siteName} menuLabel={site.menuButtonLabel} />
+<Nav {sections} menuLabel={site.menuButtonLabel} />
 
 <main>
 	{#each sections as section (section.id)}
