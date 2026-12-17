@@ -16,7 +16,14 @@
 
 <Section id={section.id} theme={section.theme}>
 	<h2 id="{section.id}-heading">{data.heading}</h2>
-	{#if content?.html}<div class="lead">{@html content.html}</div>{/if}
+	{#if data.subheading || data.detailsLinkLabel}
+		<p class="lead">
+			{data.subheading}
+			{#if data.detailsLinkLabel && data.detailsLinkTarget}
+				<a href="#{data.detailsLinkTarget}">{data.detailsLinkLabel}</a>
+			{/if}
+		</p>
+	{/if}
 
 	{#if properties.length}
 		<ul class="row properties">
@@ -49,10 +56,17 @@
 	.lead {
 		max-width: 44rem;
 		margin: -1rem 0 2.5rem;
+		font-size: var(--text-lg);
 	}
 
-	.lead :global(p) {
-		margin: 0;
+	.lead a {
+		color: var(--color-sunrise);
+		text-underline-offset: 0.2em;
+		white-space: nowrap;
+	}
+
+	.lead a:hover {
+		color: var(--color-wheat);
 	}
 
 	/* One horizontal line of cards; scrolls sideways on narrow screens instead of wrapping. */
