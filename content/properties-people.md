@@ -9,5 +9,5 @@ listingLinkLabel: "[Listing link label to be supplied]"
 # Empty = no note shown.
 subscribersNote: ""
 # Screen-reader label for the close button of the enlarged-photo viewer.
-viewerCloseLabel: "[Close button label to be supplied]"
+viewerCloseLabel: "Close"
 ---
