@@ -51,9 +51,11 @@ Initial section order (the owner may add, remove or shuffle later):
 6. **About the initiator** — information and links about Seb True (id: `about`)
 7. **Join the mailing list** (id: `join`)
 
-**Project name (owner's decision):** "Modern Day Tribes — A new culture of living together"
+**Project name (owner's decision):** "Modern Day Tribes - A new culture of living together"
 (`siteName` + `tagline` in `content/site.md`). Don't overuse it: browser tab title, link previews, and one
 small line above the hero heading only.
+
+**Dashes (owner's rule):** website text uses only the plain hyphen `-`, never long dashes (— or –).
 
 ## Tech Stack
 

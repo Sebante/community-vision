@@ -31,7 +31,7 @@
 	<div class="hero-content">
 		{#if site.siteName}
 			<p class="project-name">
-				<span class="name">{site.siteName}</span>{#if site.tagline}<span class="sep" aria-hidden="true">{' — '}</span><span class="tagline">{site.tagline}</span>{/if}
+				<span class="name">{site.siteName}</span>{#if site.tagline}<span class="sep" aria-hidden="true">{' - '}</span><span class="tagline">{site.tagline}</span>{/if}
 			</p>
 		{/if}
 		<h1 id="{section.id}-heading">{data.title ?? '[Hero heading to be supplied]'}</h1>
