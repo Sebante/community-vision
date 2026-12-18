@@ -1,18 +1,19 @@
 ---
-# Wording for the signup form. Everything in [brackets] is a placeholder for the owner to supply.
-heading: "[Join section heading to be supplied]"
-emailLabel: "[Email field label]"
-firstNameLabel: "[First name field label (optional field)]"
-consentLabel: "[Consent checkbox text]"
-buttonLabel: "[Button label]"
-sendingLabel: "[Button label while sending]"
-successMessage: "[Confirmation message shown after signing up]"
-invalidEmailMessage: "[Message when the email address is missing or invalid]"
-consentMissingMessage: "[Message when the consent box is not ticked]"
-errorMessage: "[Message when signup fails]"
-notConnectedMessage: "[Signup is not connected yet]"
+# Wording for the signup form. Drafted by Claude at the owner's request; the owner may edit any of it.
+# Plain hyphens only, no long dashes.
+heading: "Join the Mailing List"
+emailLabel: "Email address"
+firstNameLabel: "First name (optional)"
+consentLabel: "I agree to receive emails about this project and can unsubscribe at any time."
+buttonLabel: "Sign up"
+sendingLabel: "Signing up..."
+successMessage: "Thank you for signing up! Please check your inbox and click the link to confirm your email address."
+invalidEmailMessage: "Please enter a valid email address."
+consentMissingMessage: "Please tick the box to agree to receive emails."
+errorMessage: "Something went wrong. Please try again in a moment."
+notConnectedMessage: "Signups aren't open just yet. Please check back soon."
 # The public ID of the Kit form that receives signups (the number in the form's URL in Kit).
 # It is not a secret. Empty = the form is shown but not connected.
 kitFormId: ""
 ---
-[Intro text above the form to be supplied]
+Sign up to receive the full property details, including locations and listing links, along with occasional updates as the project grows.

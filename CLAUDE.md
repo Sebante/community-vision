@@ -242,7 +242,8 @@ An email signup form. The mailing list is **separate from Substack** (owner's de
   Without a form ID it shows `notConnectedMessage` and sends nothing.
 - Property locations and listing links are delivered by Kit (a welcome email or automation the owner
   sets up in Kit), never by the site.
-- All wording is the owner's; until supplied, `content/join.md` holds marked `[placeholders]`.
+- Wording in `content/join.md` was drafted by Claude at the owner's request (owner may edit it). The
+  success message assumes Kit's confirmation email (double opt-in) is switched on.
 
 ## Typography (PROPOSED — awaiting owner approval)
 
