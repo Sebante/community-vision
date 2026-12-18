@@ -191,6 +191,9 @@ The values and key features of the proposed project, presented as a scannable se
 blocks, each with a short title and text. The owner will supply the exact titles and wording and the
 number of items. Do not invent, suggest or fill in values; build a flexible layout that works for any
 number of items and use marked placeholders until the content is supplied.
+**Now supplied:** five values, one file each in `content/values/` (Sovereignty, Intentionality,
+Partnership, Community, Regeneration), word for word. The heading "Our Values" in `content/values.md`
+was chosen by Claude at the owner's request ("an appropriate section title").
 
 ### 4–5. Properties, and People (two separate sections, owner's decision)
 - **Example properties:** real listings where the community could be built. One markdown file per

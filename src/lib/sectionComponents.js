@@ -3,6 +3,7 @@ import PlaceholderSection from './components/PlaceholderSection.svelte';
 import People from './components/People.svelte';
 import Properties from './components/Properties.svelte';
 import Story from './components/Story.svelte';
+import Values from './components/Values.svelte';
 import Vision from './components/Vision.svelte';
 
 /**
@@ -14,6 +15,7 @@ export const sectionComponents = {
 	Properties,
 	People,
 	Story,
+	Values,
 	Vision,
 	Placeholder: PlaceholderSection
 };
