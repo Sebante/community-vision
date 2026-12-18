@@ -205,7 +205,7 @@ was chosen by Claude at the owner's request ("an appropriate section title").
   site are public, so never commit them, not even hidden. Properties set `detailsForSubscribers: true`
   and the card shows a note instead. Delivering them to subscribers is part of the mailing-list work.
 - **Headings (owner's decision):** Properties' `<h2>` is "Available Properties", followed by the
-  subheading "Three properties that inspire me." and a link, "Get the full details by email", that
+  a link, "Get the full details by email", that
   scrolls to the Join section. People's `<h2>` is "Interested Community Members". Property photos open
   enlarged in a `<dialog>` viewer when clicked.
 - **People currently interested:** one markdown file per person. These are real people, so use only
