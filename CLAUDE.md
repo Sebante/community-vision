@@ -243,6 +243,9 @@ An email signup form. The mailing list is **separate from Substack** (owner's de
 - Kit may answer `{"status":"quarantined","url":...}` (its bot check). Only `status: "success"` counts as
   signed up; for `quarantined` the visitor is sent to Kit's security-check page at `url`, as Kit's own
   embed does. Kit's other replies show the error message.
+- Email setup (done by the owner): sender `hello@community-vision.org` (forwarded to the owner's inbox
+  by ImprovMX), domain verified in Kit (SPF/DKIM CNAMEs + `_dmarc` TXT in GoDaddy). Kit form ID 10354463.
+  The root SPF TXT record belongs to ImprovMX; never add a second `v=spf1` record.
 - Property locations and listing links are delivered by Kit (a welcome email or automation the owner
   sets up in Kit), never by the site.
 - Wording in `content/join.md` was drafted by Claude at the owner's request (owner may edit it). The
