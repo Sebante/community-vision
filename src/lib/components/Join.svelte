@@ -62,7 +62,15 @@
 				headers: { Accept: 'application/json' }
 			});
 			const result = await response.json().catch(() => ({}));
-			status = response.ok && result.status !== 'failed' ? 'success' : 'error';
+			if (response.ok && result.status === 'success') {
+				status = 'success';
+			} else if (result.status === 'quarantined' && result.url) {
+				// Kit's bot check: the signup only counts once the visitor completes Kit's security
+				// check (a reCAPTCHA) on this page. Kit's own embed does the same.
+				window.location.assign(result.url);
+			} else {
+				status = 'error';
+			}
 		} catch {
 			// The browser could not read Kit's reply (e.g. blocked by the network). Fall back to a
 			// normal form post, which shows Kit's own confirmation page.

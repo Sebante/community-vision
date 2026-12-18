@@ -240,6 +240,9 @@ An email signup form. The mailing list is **separate from Substack** (owner's de
 - With JavaScript it posts in the background and shows the success or error message in place; if the
   browser can't read Kit's reply it falls back to a normal form post (Kit's own confirmation page).
   Without a form ID it shows `notConnectedMessage` and sends nothing.
+- Kit may answer `{"status":"quarantined","url":...}` (its bot check). Only `status: "success"` counts as
+  signed up; for `quarantined` the visitor is sent to Kit's security-check page at `url`, as Kit's own
+  embed does. Kit's other replies show the error message.
 - Property locations and listing links are delivered by Kit (a welcome email or automation the owner
   sets up in Kit), never by the site.
 - Wording in `content/join.md` was drafted by Claude at the owner's request (owner may edit it). The
