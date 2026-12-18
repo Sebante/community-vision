@@ -223,14 +223,20 @@ teaser for a full-length article series hosted on **Substack** (Substack holds t
 Use placeholders such as `[bio]` and `[link]` until supplied. Never invent biography details or URLs.
 
 ### 6. Join the mailing list
-An email signup form. The mailing list is **separate from Substack** (owner's decision); the provider
-has **not been chosen yet** (e.g. Buttondown or Kit, which allow a custom form in the site's style):
-- Build the form UI and client-side validation only, with a clearly marked stub for submission.
-- Don't wire up or invent any provider account, API key or endpoint. When chosen, the likely approach is
-  a `+server.js` endpoint or the provider's embed/form action.
-- Build clear success and error states, but ask the owner for the wording (heading, button label,
-  privacy note, confirmation and error messages). Until supplied, use minimal marked placeholders
-  such as `[Button label]`.
+An email signup form. The mailing list is **separate from Substack** (owner's decision). The provider is
+**Kit** (kit.com, owner's decision).
+- Built: `src/lib/components/Join.svelte`, wording in `content/join.md`. Fields: email (required),
+  first name (optional, Kit field `fields[first_name]`), a required consent checkbox (checked in the
+  browser, not sent to Kit) and a hidden spam-trap field.
+- It posts to Kit's **public form endpoint** `https://app.kit.com/forms/<kitFormId>/subscriptions`
+  (`kitFormId` in `content/join.md`). The form ID is public and is the only setting needed. **Never put a
+  Kit API key or secret in this repo**; none is needed.
+- With JavaScript it posts in the background and shows the success or error message in place; if the
+  browser can't read Kit's reply it falls back to a normal form post (Kit's own confirmation page).
+  Without a form ID it shows `notConnectedMessage` and sends nothing.
+- Property locations and listing links are delivered by Kit (a welcome email or automation the owner
+  sets up in Kit), never by the site.
+- All wording is the owner's; until supplied, `content/join.md` holds marked `[placeholders]`.
 
 ## Typography (PROPOSED — awaiting owner approval)
 

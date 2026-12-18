@@ -17,5 +17,5 @@ export const sections = [
 	{ id: 'properties', label: 'Properties', component: 'Properties', content: 'properties', theme: 'green' },
 	{ id: 'people', label: 'People', component: 'People', content: 'people', theme: 'sage' },
 	{ id: 'about', label: 'About', component: 'Story', content: 'about', theme: 'wheat' },
-	{ id: 'join', label: 'Join', component: 'Placeholder', content: 'join', theme: 'sage' }
+	{ id: 'join', label: 'Join', component: 'Join', content: 'join', theme: 'sage' }
 ];

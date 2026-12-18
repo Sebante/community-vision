@@ -1,4 +1,5 @@
 import Hero from './components/Hero.svelte';
+import Join from './components/Join.svelte';
 import PlaceholderSection from './components/PlaceholderSection.svelte';
 import People from './components/People.svelte';
 import Properties from './components/Properties.svelte';
@@ -12,6 +13,7 @@ import Vision from './components/Vision.svelte';
  */
 export const sectionComponents = {
 	Hero,
+	Join,
 	Properties,
 	People,
 	Story,
