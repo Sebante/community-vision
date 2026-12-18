@@ -48,7 +48,7 @@ Initial section order (the owner may add, remove or shuffle later):
 5. **People** — some of the people currently interested (id: `people`)
    (Owner's decision: these were one "Properties & People" section; now two sections, each with its
    own nav item.)
-6. **Story** (owner's decision: nav label "Story", id `story`) — currently shows only "Coming soon"
+6. **Story** (owner's decision: nav label "Story", id `story`) — currently shows the heading "Story" with "Coming soon" below it
    (`content/story-coming-soon.md`, `ComingSoon.svelte`). The built story teaser (`Story.svelte`,
    `content/about.md`, `content/story/`) is parked; switch the section back to it when the content arrives.
 7. **Join the mailing list** (id: `join`)

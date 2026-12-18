@@ -25,6 +25,14 @@
 
 	.text {
 		margin-top: 1rem;
+		font-family: var(--font-extra);
 		font-size: var(--text-lg);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-field-green);
+	}
+
+	.text :global(p) {
+		margin: 0;
 	}
 </style>
