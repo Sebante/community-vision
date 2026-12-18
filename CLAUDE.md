@@ -182,8 +182,9 @@ markup, no hardcoded hex values or font names in components).
   same signup component as the Join section. Don't duplicate the logic.
 
 ### 2. Vision
-The main purpose and vision text, **supplied by the owner**. Do not draft it. Build the layout and
-leave a marked placeholder until the text arrives.
+The main purpose and vision text, **supplied by the owner** (now supplied: `content/vision.md`, heading
+"A Living Vision"). Keep it word for word. The line "Soil care. Animal care. Human care." is a markdown
+blockquote, shown as a highlighted motto between rules.
 
 ### 3. Values & key aspects
 The values and key features of the proposed project, presented as a scannable set of cards or
