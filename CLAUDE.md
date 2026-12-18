@@ -204,8 +204,8 @@ was chosen by Claude at the owner's request ("an appropriate section title").
 - **Location and listing link are for mailing-list subscribers only** (owner's decision). The repo and
   site are public, so never commit them, not even hidden. Properties set `detailsForSubscribers: true`
   and the card shows a note instead. Delivering them to subscribers is part of the mailing-list work.
-- **Headings (owner's decision):** Properties' `<h2>` is "Available Properties", followed by the
-  a link, "Get the full details by email", that
+- **Headings (owner's decision):** Properties' `<h2>` is "Available Properties", followed only by
+  a link, "Get the full details by email" (no subheading sentence; owner removed it), that
   scrolls to the Join section. People's `<h2>` is "Interested Community Members". Property photos open
   enlarged in a `<dialog>` viewer when clicked.
 - **People currently interested:** one markdown file per person. These are real people, so use only
