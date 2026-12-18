@@ -1,3 +1,4 @@
+import ComingSoon from './components/ComingSoon.svelte';
 import Hero from './components/Hero.svelte';
 import Join from './components/Join.svelte';
 import PlaceholderSection from './components/PlaceholderSection.svelte';
@@ -12,6 +13,7 @@ import Vision from './components/Vision.svelte';
  * Each real section component is added here as it is built.
  */
 export const sectionComponents = {
+	ComingSoon,
 	Hero,
 	Join,
 	Properties,
