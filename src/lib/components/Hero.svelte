@@ -3,7 +3,9 @@
 	import Section from './Section.svelte';
 
 	/** @type {{ section: { id: string }, content?: { data: Record<string, any>, html: string }, next?: { id: string, label: string } }} */
-	let { section, content, next } = $props();
+	let { section, content, allContent, next } = $props();
+
+	const site = $derived(allContent?.site?.data ?? {});
 
 	const data = $derived(content?.data ?? {});
 	const picture = $derived(contentImage(data.heroImage));
@@ -27,6 +29,11 @@
 	{/snippet}
 
 	<div class="hero-content">
+		{#if site.siteName}
+			<p class="project-name">
+				<span class="name">{site.siteName}</span>{#if site.tagline}<span class="sep" aria-hidden="true">{' — '}</span><span class="tagline">{site.tagline}</span>{/if}
+			</p>
+		{/if}
 		<h1 id="{section.id}-heading">{data.title ?? '[Hero heading to be supplied]'}</h1>
 		{#if data.byline}
 			<p class="eyebrow">{data.byline}</p>
@@ -83,6 +90,32 @@
 		margin-inline: auto;
 		text-align: center;
 		text-shadow: 0 1px 12px rgb(0 0 0 / 0.25);
+	}
+
+	/* The project's name: small and quiet, above the heading. */
+	.project-name {
+		margin: 0 0 1.5rem;
+		font-family: var(--font-extra);
+		font-size: 0.95rem;
+		letter-spacing: 0.04em;
+		opacity: 0.9;
+	}
+
+	.project-name .name {
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+	}
+
+	@media (max-width: 40em) {
+		/* Name and tagline on separate lines on phones. */
+		.project-name .sep {
+			display: none;
+		}
+		.project-name .tagline {
+			display: block;
+			margin-top: 0.25rem;
+		}
 	}
 
 	h1 {
