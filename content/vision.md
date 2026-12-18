@@ -3,14 +3,14 @@
 heading: "A Living Vision"
 ---
 
-A new way of living that brings together the wisdom of the old world with the possibilities of the new. A life centered around community, cooperation, regenerative living, and ethical entrepreneurship.
+A new way of living that brings together the wisdom of the old world with the possibilities of the new. Centered around community, cooperation, regenerative living, and ethical entrepreneurship.
 
 At its heart is a modern-day tribe: an intentional community built on love, trust, mutual support, and shared responsibility.
 
-A productive farming estate, managed by its inhabitants, where we reconnect with nature, nurture relationships, create ethical livelihoods, and build collective prosperity.
+A productive farming estate, managed by its inhabitants, inspired by Tamera and its vision of healing biotopes. A place where we regenerate the land, reconnect with nature, nurture relationships, create ethical livelihoods, and build a new world together.
 
 > Soil care. Animal care. Human care.
 
-In a world facing growing economic, social, and ecological uncertainty, I believe we must take greater responsibility for shaping our future. Through regenerative agriculture, shared resources, entrepreneurship, and sovereign technologies such as Bitcoin, we can build greater resilience, independence, and self-determination.
+At a time when we are facing growing economic, social, and ecological uncertainty, I believe we must take greater responsibility for shaping our future. Through regenerative agriculture, shared resources, entrepreneurship, and sovereign technologies, we can build greater resilience, independence, and self-determination.
 
 Blending old wisdom with modern innovation, this is an exploration of a more connected, sustainable, and peaceful way of life.
