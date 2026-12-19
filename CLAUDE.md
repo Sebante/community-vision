@@ -48,9 +48,11 @@ Initial section order (the owner may add, remove or shuffle later):
 5. **People** — some of the people currently interested (id: `people`)
    (Owner's decision: these were one "Properties & People" section; now two sections, each with its
    own nav item.)
-6. **Story** (owner's decision: nav label "Story", id `story`) — currently shows the heading "Story" with "Coming soon" below it
-   (`content/story-coming-soon.md`, `ComingSoon.svelte`). The built story teaser (`Story.svelte`,
-   `content/about.md`, `content/story/`) is parked; switch the section back to it when the content arrives.
+6. **Story** (owner's decision: nav label "Story", id `story`): the heading "Story" and one button,
+   "Read the full story", to the owner's single long-form Substack article
+   (https://moderndaytribes.substack.com/p/00-finding-hope-in-a-community), opening in a new tab.
+   Content in `content/story.md`, component `StoryLink.svelte`. The older multi-part teaser
+   (`Story.svelte`, `content/about.md`, `content/story/`) is parked and unused.
 7. **Join the mailing list** (id: `join`)
 
 **Project name (owner's decision):** "Modern Day Tribes - A new culture of living together"

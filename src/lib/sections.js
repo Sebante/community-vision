@@ -16,7 +16,7 @@ export const sections = [
 	{ id: 'values', label: 'Values', component: 'Values', content: 'values', theme: 'sage' },
 	{ id: 'properties', label: 'Properties', component: 'Properties', content: 'properties', theme: 'green' },
 	{ id: 'people', label: 'People', component: 'People', content: 'people', theme: 'sage' },
-	// The story teaser (component 'Story', content 'about') is built but parked until its content is ready.
-	{ id: 'story', label: 'Story', component: 'ComingSoon', content: 'story-coming-soon', theme: 'wheat' },
+	// An earlier multi-part teaser (component 'Story', content 'about') is parked, unused.
+	{ id: 'story', label: 'Story', component: 'StoryLink', content: 'story', theme: 'wheat' },
 	{ id: 'join', label: 'Join', component: 'Join', content: 'join', theme: 'sage' }
 ];
