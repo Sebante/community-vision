@@ -48,7 +48,8 @@ Initial section order (the owner may add, remove or shuffle later):
 5. **People** — some of the people currently interested (id: `people`)
    (Owner's decision: these were one "Properties & People" section; now two sections, each with its
    own nav item.)
-6. **Story** (owner's decision: nav label "Story", id `story`): the heading "Story" and one button,
+6. **Story** (owner's decision: nav label "Story", id `story`): the heading "Story", a one-line intro
+   (drafted by Claude at the owner's request) and one button,
    "Read the full story", to the owner's single long-form Substack article
    (https://moderndaytribes.substack.com/p/00-finding-hope-in-a-community), opening in a new tab.
    Content in `content/story.md`, component `StoryLink.svelte`. The older multi-part teaser
