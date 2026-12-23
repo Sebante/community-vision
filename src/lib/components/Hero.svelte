@@ -73,15 +73,26 @@
 			linear-gradient(to bottom, var(--color-soil) 0%, var(--color-field-green) 62%, var(--color-soil) 100%);
 	}
 
+	/* hero.webp is stored at twice the original illustration's size because enhanced-img treats
+	   sources as 2x; that keeps the 1x version sharp on ordinary screens. */
+	/* Darkens the picture so the text stays readable: an even wash, a deeper pool behind the
+	   centred text, and darker top (nav) and bottom (scroll cue) edges. */
 	.overlay {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(
-			to bottom,
-			var(--color-overlay) 0%,
-			color-mix(in srgb, var(--color-overlay) 60%, transparent) 45%,
-			var(--color-overlay) 100%
-		);
+		background:
+			radial-gradient(ellipse 55% 40% at 50% 52%, rgb(20 14 8 / 0.55), transparent 80%),
+			linear-gradient(to bottom, rgb(20 14 8 / 0.55) 0%, rgb(20 14 8 / 0.2) 22%, rgb(20 14 8 / 0.2) 78%, rgb(20 14 8 / 0.6) 100%),
+			rgb(20 14 8 / 0.4);
+	}
+
+	/* On phones the text covers more of the picture, so darken it a little more. */
+	@media (max-width: 40em) {
+		.overlay {
+			background:
+				linear-gradient(to bottom, rgb(20 14 8 / 0.5) 0%, rgb(20 14 8 / 0.15) 25%, rgb(20 14 8 / 0.15) 75%, rgb(20 14 8 / 0.55) 100%),
+				rgb(20 14 8 / 0.68);
+		}
 	}
 
 	.hero-content {
@@ -89,7 +100,7 @@
 		max-width: 48rem;
 		margin-inline: auto;
 		text-align: center;
-		text-shadow: 0 1px 12px rgb(0 0 0 / 0.25);
+		text-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 2px 18px rgb(0 0 0 / 0.5);
 	}
 
 	/* The project's name: small and quiet, above the heading. */

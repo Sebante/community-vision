@@ -182,6 +182,9 @@ markup, no hardcoded hex values or font names in components).
   3. **Subheading:** a short paragraph of **two or three sentences** that introduces the project in a
      little more detail. This is the real subheading, so it should be noticeably larger and more
      prominent than body text, but clearly secondary to the `<h1>`.
+- **Hero image (owner-supplied):** `src/lib/assets/images/hero.webp`, an illustration of a community
+  council around a round table in a barn. Stored at 2x the original size (enhanced-img treats sources as
+  2x). A dark overlay (stronger on phones) keeps the text readable; keep it if the image changes.
 - **Sizes (owner's decision):** the owner asked for a restrained hero. The `<h1>` is about 30px on
   desktop (`--text-h1`) and the subheading is body size (`--text-subheading`). Don't enlarge them
   without asking.
