@@ -1,6 +1,7 @@
 <script>
 	import { collection } from '#lib/collection.js';
 	import Section from './Section.svelte';
+	import SectionImage from './SectionImage.svelte';
 	import PersonCard from './PersonCard.svelte';
 
 	let { section, content, allContent } = $props();
@@ -14,6 +15,7 @@
 
 <Section id={section.id} theme={section.theme}>
 	<h2 id="{section.id}-heading">{data.heading}</h2>
+	<SectionImage src={data.image} alt={data.imageAlt} position={data.imagePosition} />
 
 	{#if people.length}
 		<ul class="row people">
@@ -27,6 +29,7 @@
 <style>
 	h2 {
 		margin-bottom: 2rem;
+		text-align: center;
 	}
 
 	/* One horizontal line of cards; scrolls sideways on narrow screens instead of wrapping. */

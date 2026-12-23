@@ -1,5 +1,6 @@
 <script>
 	import Section from './Section.svelte';
+	import SectionImage from './SectionImage.svelte';
 
 	/** The Story section: a heading, optional short intro, and a button to the Substack article. */
 	let { section, content } = $props();
@@ -10,6 +11,7 @@
 <Section id={section.id} theme={section.theme}>
 	<div class="story">
 		<h2 id="{section.id}-heading">{data.heading}</h2>
+		<SectionImage src={data.image} alt={data.imageAlt} position={data.imagePosition} />
 		{#if content?.html}<div class="intro">{@html content.html}</div>{/if}
 		{#if data.articleLink && data.articleLinkLabel}
 			<a class="button" href={data.articleLink} target="_blank" rel="noopener">

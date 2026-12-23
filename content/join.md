@@ -15,5 +15,8 @@ notConnectedMessage: "Signups aren't open just yet. Please check back soon."
 # The public ID of the Kit form that receives signups (the number in the form's URL in Kit).
 # It is not a secret. Empty = the form is shown but not connected.
 kitFormId: "10354463"
+image: "sections/animals.webp"
+imageAlt: "Illustration of a girl stroking a lamb next to a cow and chickens, in front of a barn with solar panels and a wind turbine"
+imagePosition: "50% 55%"
 ---
 Sign up to receive the full property details, including locations and listing links, along with occasional updates as the project grows.

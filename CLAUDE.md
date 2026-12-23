@@ -185,6 +185,11 @@ markup, no hardcoded hex values or font names in components).
 - **Hero image (owner-supplied):** `src/lib/assets/images/hero.webp`, an illustration of a community
   council around a round table in a barn. Stored at 2x the original size (enhanced-img treats sources as
   2x). A dark overlay (stronger on phones) keeps the text readable; keep it if the image changes.
+- **Section illustrations (owner-supplied):** five pieces of one larger illustration, in
+  `src/lib/assets/images/sections/` (garden: Vision, workshop: Values, dinner: People, pond: Story,
+  animals: Join). Each was cropped to remove leftover edges of neighbouring panels, then stored at 2x.
+  Shown under each section heading by `SectionImage.svelte` (16:9, 4:3 on phones; `image`, `imageAlt`,
+  `imagePosition` in each section's markdown).
 - **Sizes (owner's decision):** the owner asked for a restrained hero. The `<h1>` is about 30px on
   desktop (`--text-h1`) and the subheading is body size (`--text-subheading`). Don't enlarge them
   without asking.

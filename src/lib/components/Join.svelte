@@ -1,5 +1,6 @@
 <script>
 	import Section from './Section.svelte';
+	import SectionImage from './SectionImage.svelte';
 
 	let { section, content } = $props();
 
@@ -83,6 +84,7 @@
 <Section id={section.id} theme={section.theme}>
 	<div class="join">
 		<h2 id="{section.id}-heading">{data.heading}</h2>
+		<SectionImage src={data.image} alt={data.imageAlt} position={data.imagePosition} />
 		{#if content?.html}<div class="intro">{@html content.html}</div>{/if}
 
 		{#if status === 'success'}

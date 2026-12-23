@@ -1,5 +1,6 @@
 <script>
 	import Section from './Section.svelte';
+	import SectionImage from './SectionImage.svelte';
 
 	let { section, content } = $props();
 
@@ -9,6 +10,7 @@
 <Section id={section.id} theme={section.theme}>
 	<div class="vision">
 		<h2 id="{section.id}-heading">{data.heading}</h2>
+		<SectionImage src={data.image} alt={data.imageAlt} position={data.imagePosition} />
 		<div class="body">{@html content?.html ?? ''}</div>
 	</div>
 </Section>
