@@ -198,7 +198,7 @@ markup, no hardcoded hex values or font names in components).
   faint, still specks of light (no blur filters, nothing twinkling: both slowed browsers), kept very subtle so text stays readable; still for visitors who
   prefer reduced motion.
 - **Section illustrations (owner-supplied):** five pieces of one larger illustration, in
-  `src/lib/assets/images/sections/` (garden: Vision, workshop: Values, dinner: People, pond: Story,
+  `src/lib/assets/images/sections/` (garden: Vision, replaced by the owner with a new oval illustration that needs no corner fixes; workshop: Values, dinner: People, pond: Story,
   animals: Join). Each was cropped to remove leftover edges of neighbouring panels, then stored at 2x.
   Shown under each section heading by `SectionImage.svelte` (whole picture, at most 30rem wide; only
   corners that held leftovers of neighbouring panels get an extra fade, in the image files; every

@@ -3,7 +3,7 @@
 heading: "A Living Vision"
 # Illustration under the heading (src/lib/assets/images/), its description, and which part stays in view.
 image: "sections/garden.webp"
-imageAlt: "Illustration of two people smiling as they tend vegetable beds, with a greenhouse and a stone farmhouse with solar panels behind them"
+imageAlt: "Illustration of two people tending vegetable beds together, with sunflowers, a greenhouse, a stone farmhouse with solar panels and a wind turbine behind them"
 ---
 
 A new way of living that brings together the wisdom of the old world with the possibilities of the new. Centered around community, cooperation, regenerative living, and ethical entrepreneurship.
