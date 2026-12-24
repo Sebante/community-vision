@@ -25,6 +25,7 @@
 			<!-- PLACEHOLDER: no hero photo supplied yet. Set heroImage in content/hero.md. -->
 			<div class="hero-image placeholder" aria-hidden="true"></div>
 		{/if}
+		<div class="mist" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 		<div class="overlay" aria-hidden="true"></div>
 	{/snippet}
 
@@ -86,12 +87,82 @@
 			rgb(20 14 8 / 0.4);
 	}
 
+	/* Smaller screens: rather than cropping the wide picture to fill a tall screen, show it smaller,
+	   fading into a solid colour taken from the picture's own tones, with soft drifting mist
+	   filling the space above and below it. */
+	.mist {
+		display: none;
+	}
+
+	@media (max-width: 48em) {
+		:global(#home) {
+			background: #26180f;
+		}
+
+		.hero-image,
+		:global(.hero-image img) {
+			inset: auto;
+			top: 50%;
+			left: 50%;
+			width: 210%;
+			max-width: none;
+			height: auto;
+			translate: -50% -50%;
+			object-fit: contain;
+			-webkit-mask-image:
+				linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
+				linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+			-webkit-mask-composite: source-in;
+			mask-image:
+				linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
+				linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+			mask-composite: intersect;
+		}
+
+		.mist {
+			display: block;
+			position: absolute;
+			inset: 0;
+			overflow: hidden;
+			pointer-events: none;
+		}
+
+		.mist span {
+			position: absolute;
+			width: 120%;
+			height: 34%;
+			left: -10%;
+			border-radius: 50%;
+			background: radial-gradient(closest-side, rgb(245 212 170 / 0.42), rgb(200 140 90 / 0.2) 55%, transparent);
+			filter: blur(28px);
+		}
+
+		.mist span:nth-child(1) { top: 4%; }
+		.mist span:nth-child(2) { top: 16%; left: -30%; opacity: 0.7; }
+		.mist span:nth-child(3) { bottom: 16%; left: 10%; opacity: 0.7; }
+		.mist span:nth-child(4) { bottom: 3%; }
+	}
+
+	@media (max-width: 48em) and (prefers-reduced-motion: no-preference) {
+		.mist span {
+			animation: drift 22s ease-in-out infinite alternate;
+		}
+		.mist span:nth-child(2) { animation-duration: 28s; animation-delay: -6s; }
+		.mist span:nth-child(3) { animation-duration: 25s; animation-delay: -12s; }
+		.mist span:nth-child(4) { animation-duration: 31s; animation-delay: -3s; }
+	}
+
+	@keyframes drift {
+		from { transform: translateX(-8%) scale(1); }
+		to { transform: translateX(8%) scale(1.12); }
+	}
+
 	/* On phones the text covers more of the picture, so darken it a little more. */
 	@media (max-width: 40em) {
 		.overlay {
 			background:
-				linear-gradient(to bottom, rgb(20 14 8 / 0.5) 0%, rgb(20 14 8 / 0.15) 25%, rgb(20 14 8 / 0.15) 75%, rgb(20 14 8 / 0.55) 100%),
-				rgb(20 14 8 / 0.68);
+				radial-gradient(ellipse 70% 32% at 50% 50%, rgb(20 14 8 / 0.5), transparent 85%),
+				rgb(20 14 8 / 0.35);
 		}
 	}
 

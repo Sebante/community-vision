@@ -185,11 +185,16 @@ markup, no hardcoded hex values or font names in components).
 - **Hero image (owner-supplied):** `src/lib/assets/images/hero.webp`, an illustration of a community
   council around a round table in a barn. Stored at 2x the original size (enhanced-img treats sources as
   2x). A dark overlay (stronger on phones) keeps the text readable; keep it if the image changes.
+- **Hero on smaller screens (up to 48em):** the picture is not cropped to cover the tall screen.
+  It is shown smaller (210% of the screen width, centred), its edges fading into a solid colour
+  taken from its own tones (#26180f), with soft drifting mist above and below (still when the
+  visitor prefers reduced motion). Desktop keeps the full-bleed picture.
 - **Section illustrations (owner-supplied):** five pieces of one larger illustration, in
   `src/lib/assets/images/sections/` (garden: Vision, workshop: Values, dinner: People, pond: Story,
   animals: Join). Each was cropped to remove leftover edges of neighbouring panels, then stored at 2x.
   Shown under each section heading by `SectionImage.svelte` (whole picture, at most 30rem wide; only
-  corners that held leftovers of neighbouring panels are faded, in the image files; `image`, `imageAlt`
+  corners that held leftovers of neighbouring panels get a wider fade, in the image files; every edge
+  also has a narrow 5% CSS fade; `image`, `imageAlt`
   in each section's markdown).
 - **Sizes (owner's decision):** the owner asked for a restrained hero. The `<h1>` is about 30px on
   desktop (`--text-h1`) and the subheading is body size (`--text-subheading`). Don't enlarge them
