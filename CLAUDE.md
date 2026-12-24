@@ -189,12 +189,16 @@ markup, no hardcoded hex values or font names in components).
   It is shown smaller (210% of the screen width, centred), its edges fading into a solid colour
   taken from its own tones (#26180f), with soft drifting mist above and below (still when the
   visitor prefers reduced motion). Desktop keeps the full-bleed picture.
+- **Atmosphere (owner's request for a dream-like, smoky or astral feel):** `Atmosphere.svelte`,
+  added in the layout, is a fixed, click-through layer over the whole site: slow drifting mist and
+  faint twinkling specks of light, kept very subtle so text stays readable; still for visitors who
+  prefer reduced motion.
 - **Section illustrations (owner-supplied):** five pieces of one larger illustration, in
   `src/lib/assets/images/sections/` (garden: Vision, workshop: Values, dinner: People, pond: Story,
   animals: Join). Each was cropped to remove leftover edges of neighbouring panels, then stored at 2x.
   Shown under each section heading by `SectionImage.svelte` (whole picture, at most 30rem wide; only
-  corners that held leftovers of neighbouring panels get a wider fade, in the image files; every edge
-  also has a narrow 5% CSS fade; `image`, `imageAlt`
+  corners that held leftovers of neighbouring panels get an extra fade, in the image files; every
+  picture dissolves into the background in a soft oval (CSS mask) over a faint warm halo; `image`, `imageAlt`
   in each section's markdown).
 - **Sizes (owner's decision):** the owner asked for a restrained hero. The `<h1>` is about 30px on
   desktop (`--text-h1`) and the subheading is body size (`--text-subheading`). Don't enlarge them

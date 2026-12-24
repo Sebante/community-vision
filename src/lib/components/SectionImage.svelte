@@ -5,7 +5,7 @@
 	 * An illustration shown under a section heading, whole and at its own proportions.
 	 * The section pictures are small originals (about 640-770 px wide), so they are kept small
 	 * (at most 30rem) to stay sharp. Corners that held leftovers of neighbouring collage panels
-	 * are faded to transparent in the image files themselves; every edge also gets a narrow CSS fade.
+	 * are faded to transparent in the image files themselves; a soft oval CSS fade shapes every picture.
 	 */
 	let { src, alt = '' } = $props();
 
@@ -31,17 +31,26 @@
 		height: auto;
 	}
 
-	/* A narrow, gentle fade on every edge so each picture settles into the background.
-	   It combines with the wider fades baked into the damaged corners. */
+	/* The picture dissolves into the background in a soft oval, so every image has the same calm
+	   shape; a faint warm glow behind it adds a dream-like halo. This combines with the extra fades
+	   baked into the corners that held leftovers of neighbouring collage panels. */
+	.section-image {
+		position: relative;
+		isolation: isolate;
+	}
+
+	.section-image::before {
+		content: '';
+		position: absolute;
+		inset: -8% -12%;
+		z-index: -1;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, rgb(255 244 220 / 0.55), rgb(227 163 54 / 0.12) 60%, transparent);
+		filter: blur(24px);
+	}
+
 	.section-image :global(img) {
-		--edge: 5%;
-		-webkit-mask-image:
-			linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent),
-			linear-gradient(to bottom, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
-		-webkit-mask-composite: source-in;
-		mask-image:
-			linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent),
-			linear-gradient(to bottom, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
-		mask-composite: intersect;
+		-webkit-mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 50%, transparent 100%);
+		mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 50%, transparent 100%);
 	}
 </style>
