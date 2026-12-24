@@ -7,14 +7,15 @@
 	 * (at most 30rem) to stay sharp. Corners that held leftovers of neighbouring collage panels
 	 * are faded to transparent in the image files themselves; a soft oval CSS fade shapes every picture.
 	 */
-	/** shape 'oval': a smaller, upright oval (used in Values), matching the garden picture's oval. */
+	/** shape 'oval': a smaller, upright oval (Values); 'oval-wide': a horizontal oval (People).
+	    Both match the garden picture's oval with its feathered edge. */
 	let { src, alt = '', shape = '' } = $props();
 
 	const picture = $derived(contentImage(src));
 </script>
 
 {#if picture}
-	<figure class="section-image" class:oval={shape === 'oval'}>
+	<figure class="section-image" class:oval={shape === 'oval'} class:oval-wide={shape === 'oval-wide'}>
 		<enhanced:img src={picture} {alt} sizes="(min-width: 32.5rem) 30rem, 100vw" loading="lazy" />
 	</figure>
 {/if}
@@ -70,6 +71,15 @@
 		aspect-ratio: 3 / 4;
 		object-fit: cover;
 		object-position: 50% 45%;
+		-webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 98%);
+		mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 98%);
+	}
+
+	/* Horizontal oval, the same proportions as the garden picture. */
+	.section-image.oval-wide :global(img) {
+		aspect-ratio: 8 / 5;
+		object-fit: cover;
+		object-position: 50% 62%;
 		-webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 98%);
 		mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 98%);
 	}
