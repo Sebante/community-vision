@@ -31,6 +31,21 @@
 		line-height: 1.7;
 	}
 
+	/* Outside links (e.g. Tamera) use a deliberately off-palette blue so they stand out. */
+	.body :global(a) {
+		color: #1d5f8a;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+		transition: color 0.2s ease;
+	}
+
+	.body :global(a:hover),
+	.body :global(a:focus-visible) {
+		color: #133f5c;
+		text-decoration-thickness: 2px;
+	}
+
 	.body :global(p + p) {
 		margin-top: 1.25em;
 	}
