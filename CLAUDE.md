@@ -188,9 +188,9 @@ markup, no hardcoded hex values or font names in components).
 - **Section illustrations (owner-supplied):** five pieces of one larger illustration, in
   `src/lib/assets/images/sections/` (garden: Vision, workshop: Values, dinner: People, pond: Story,
   animals: Join). Each was cropped to remove leftover edges of neighbouring panels, then stored at 2x.
-  Shown under each section heading by `SectionImage.svelte` (up to 40rem wide, edges faded into the
-  background, 16:9, 4:3 on phones; `image`, `imageAlt`,
-  `imagePosition` in each section's markdown).
+  Shown under each section heading by `SectionImage.svelte` (whole picture, at most 30rem wide; only
+  corners that held leftovers of neighbouring panels are faded, in the image files; `image`, `imageAlt`
+  in each section's markdown).
 - **Sizes (owner's decision):** the owner asked for a restrained hero. The `<h1>` is about 30px on
   desktop (`--text-h1`) and the subheading is body size (`--text-subheading`). Don't enlarge them
   without asking.

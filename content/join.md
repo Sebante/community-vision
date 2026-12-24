@@ -17,6 +17,5 @@ notConnectedMessage: "Signups aren't open just yet. Please check back soon."
 kitFormId: "10354463"
 image: "sections/animals.webp"
 imageAlt: "Illustration of a girl stroking a lamb next to a cow and chickens, in front of a barn with solar panels and a wind turbine"
-imagePosition: "50% 55%"
 ---
 Sign up to receive the full property details, including locations and listing links, along with occasional updates as the project grows.

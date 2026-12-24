@@ -84,7 +84,7 @@
 <Section id={section.id} theme={section.theme}>
 	<div class="join">
 		<h2 id="{section.id}-heading">{data.heading}</h2>
-		<SectionImage src={data.image} alt={data.imageAlt} position={data.imagePosition} />
+		<SectionImage src={data.image} alt={data.imageAlt} />
 		{#if content?.html}<div class="intro">{@html content.html}</div>{/if}
 
 		{#if status === 'success'}
