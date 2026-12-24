@@ -134,3 +134,10 @@ a {
 	height: 1.5px;
 	background: var(--color-sunrise);
 }
+
+/* Nothing decorative (glows, wide pictures) may ever make the page scroll sideways. 'clip' (not
+   'hidden') keeps the fixed nav and smooth scrolling working. */
+html,
+body {
+	overflow-x: clip;
+}

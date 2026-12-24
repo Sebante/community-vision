@@ -43,9 +43,16 @@
 		content: '';
 		position: absolute;
 		inset: -8% -12%;
+		/* On narrow screens the picture is already full width: keep the glow inside the screen. */
 		z-index: -1;
 		border-radius: 50%;
 		background: radial-gradient(closest-side, rgb(255 244 220 / 0.5), rgb(255 244 220 / 0.25) 40%, rgb(227 163 54 / 0.08) 70%, transparent);
+	}
+
+	@media (max-width: 40em) {
+		.section-image::before {
+			inset: -6% 0;
+		}
 	}
 
 	.section-image :global(img) {
