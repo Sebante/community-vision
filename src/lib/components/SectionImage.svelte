@@ -9,14 +9,20 @@
 	 */
 	/** shape 'oval': a smaller, upright oval (Values); 'oval-wide': a horizontal oval (People).
 	    Both match the garden picture's oval with its feathered edge. */
-	let { src, alt = '', shape = '' } = $props();
+	let { src, alt = '', shape = '', position = '' } = $props();
 
 	const picture = $derived(contentImage(src));
 </script>
 
 {#if picture}
 	<figure class="section-image" class:oval={shape === 'oval'} class:oval-wide={shape === 'oval-wide'}>
-		<enhanced:img src={picture} {alt} sizes="(min-width: 32.5rem) 30rem, 100vw" loading="lazy" />
+		<enhanced:img
+			src={picture}
+			{alt}
+			sizes="(min-width: 32.5rem) 30rem, 100vw"
+			loading="lazy"
+			style:object-position={position || undefined}
+		/>
 	</figure>
 {/if}
 

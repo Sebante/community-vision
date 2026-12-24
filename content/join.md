@@ -16,6 +16,9 @@ notConnectedMessage: "Signups aren't open just yet. Please check back soon."
 # It is not a secret. Empty = the form is shown but not connected.
 kitFormId: "10354463"
 image: "sections/animals.webp"
+# "oval": shown as an upright oval (owner's request); imagePosition picks which part stays in view.
+imageShape: "oval"
+imagePosition: "25% 50%"
 imageAlt: "Illustration of a girl stroking a lamb next to a cow and chickens, in front of a barn with solar panels and a wind turbine"
 ---
 Sign up to receive the full property details, including locations and listing links, along with occasional updates as the project grows.
