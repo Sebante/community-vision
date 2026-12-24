@@ -133,8 +133,8 @@
 			height: 34%;
 			left: -10%;
 			border-radius: 50%;
-			background: radial-gradient(closest-side, rgb(245 212 170 / 0.42), rgb(200 140 90 / 0.2) 55%, transparent);
-			filter: blur(28px);
+			background: radial-gradient(closest-side, rgb(245 212 170 / 0.38), rgb(220 170 120 / 0.22) 35%, rgb(200 140 90 / 0.1) 65%, transparent);
+			will-change: transform;
 		}
 
 		.mist span:nth-child(1) { top: 4%; }

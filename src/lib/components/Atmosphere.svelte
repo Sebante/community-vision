@@ -1,6 +1,6 @@
 <!--
-	A faint, dream-like layer over the whole site: slow drifting mist and a scatter of softly
-	twinkling specks, like dust in sunlight or distant stars. Purely decorative: it never takes
+	A faint, dream-like layer over the whole site: slow drifting mist and a scatter of faint
+	specks, like dust in sunlight or distant stars. Purely decorative: it never takes
 	clicks and stays still for visitors who prefer reduced motion.
 -->
 <div class="atmosphere" aria-hidden="true">
@@ -25,15 +25,19 @@
 		width: 70vmax;
 		height: 45vmax;
 		border-radius: 50%;
-		background: radial-gradient(closest-side, rgb(255 246 228 / 0.16), rgb(227 163 54 / 0.05) 55%, transparent);
-		filter: blur(70px);
+		background: radial-gradient(closest-side, rgb(255 246 228 / 0.16), rgb(255 246 228 / 0.09) 35%, rgb(227 163 54 / 0.04) 65%, transparent);
+		/* No blur filter: the gradient is already soft, and blurring a moving full-screen layer
+		   makes browsers repaint it every frame. Only transform and opacity animate, which the
+		   graphics card handles cheaply. */
+		will-change: transform;
 	}
 
 	.m1 { top: -15vmax; left: -20vmax; }
 	.m2 { top: 30%; right: -30vmax; background: radial-gradient(closest-side, rgb(255 250 240 / 0.13), rgb(169 183 143 / 0.05) 55%, transparent); }
 	.m3 { bottom: -20vmax; left: 10%; }
 
-	/* Tiny points of light in two staggered layers. */
+	/* Tiny points of light in two staggered layers. They stay still: making a full-screen
+	   pattern twinkle forced constant redrawing and slowed browsers down. */
 	.specks {
 		position: absolute;
 		inset: -10%;
@@ -58,17 +62,10 @@
 		.m1 { animation: drift 46s ease-in-out infinite alternate; }
 		.m2 { animation: drift 58s ease-in-out infinite alternate-reverse; }
 		.m3 { animation: drift 52s ease-in-out -20s infinite alternate; }
-		.s1 { animation: twinkle 7s ease-in-out infinite alternate; }
-		.s2 { animation: twinkle 9s ease-in-out -4s infinite alternate; }
 	}
 
 	@keyframes drift {
 		from { transform: translate(-6vw, -3vh) scale(1); }
 		to { transform: translate(6vw, 4vh) scale(1.15); }
-	}
-
-	@keyframes twinkle {
-		from { opacity: 0.15; }
-		to { opacity: 0.6; }
 	}
 </style>

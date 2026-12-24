@@ -45,8 +45,7 @@
 		inset: -8% -12%;
 		z-index: -1;
 		border-radius: 50%;
-		background: radial-gradient(closest-side, rgb(255 244 220 / 0.55), rgb(227 163 54 / 0.12) 60%, transparent);
-		filter: blur(24px);
+		background: radial-gradient(closest-side, rgb(255 244 220 / 0.5), rgb(255 244 220 / 0.25) 40%, rgb(227 163 54 / 0.08) 70%, transparent);
 	}
 
 	.section-image :global(img) {
