@@ -189,12 +189,15 @@ markup, no hardcoded hex values or font names in components).
   It is shown smaller (210% of the screen width, centred), its edges fading into a solid colour
   taken from its own tones (#26180f), with soft drifting mist above and below (still when the
   visitor prefers reduced motion). Desktop keeps the full-bleed picture.
+- **Performance rule:** no endless (infinite) animations anywhere, and no blur filters on large
+  layers. Drifting mist and twinkling specks kept the owner's laptop CPU at full use while the tab
+  was open. The only animation is the scroll arrow's three nudges on load.
 - **Security:** the site is static (no server, no database, no logins, no cookies, no trackers).
   A Content Security Policy is set in `vite.config.js` (`kit.csp`): the page may load only its own
   files and may send data only to `https://app.kit.com` (the signup form). If a new outside service is
   ever added, it must be added to that policy. Never commit secrets, property locations or listing links.
 - **Atmosphere (owner's request for a dream-like, smoky or astral feel):** `Atmosphere.svelte`,
-  added in the layout, is a fixed, click-through layer over the whole site: slow drifting mist and
+  added in the layout, is a fixed, click-through layer over the whole site: soft, still patches of mist and
   faint, still specks of light (no blur filters, nothing twinkling: both slowed browsers), kept very subtle so text stays readable; still for visitors who
   prefer reduced motion.
 - **Section illustrations (owner-supplied):** five pieces of one larger illustration, in

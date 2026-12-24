@@ -88,7 +88,7 @@
 	}
 
 	/* Smaller screens: rather than cropping the wide picture to fill a tall screen, show it smaller,
-	   fading into a solid colour taken from the picture's own tones, with soft drifting mist
+	   fading into a solid colour taken from the picture's own tones, with soft mist
 	   filling the space above and below it. */
 	.mist {
 		display: none;
@@ -134,27 +134,12 @@
 			left: -10%;
 			border-radius: 50%;
 			background: radial-gradient(closest-side, rgb(245 212 170 / 0.38), rgb(220 170 120 / 0.22) 35%, rgb(200 140 90 / 0.1) 65%, transparent);
-			will-change: transform;
 		}
 
 		.mist span:nth-child(1) { top: 4%; }
 		.mist span:nth-child(2) { top: 16%; left: -30%; opacity: 0.7; }
 		.mist span:nth-child(3) { bottom: 16%; left: 10%; opacity: 0.7; }
 		.mist span:nth-child(4) { bottom: 3%; }
-	}
-
-	@media (max-width: 48em) and (prefers-reduced-motion: no-preference) {
-		.mist span {
-			animation: drift 22s ease-in-out infinite alternate;
-		}
-		.mist span:nth-child(2) { animation-duration: 28s; animation-delay: -6s; }
-		.mist span:nth-child(3) { animation-duration: 25s; animation-delay: -12s; }
-		.mist span:nth-child(4) { animation-duration: 31s; animation-delay: -3s; }
-	}
-
-	@keyframes drift {
-		from { transform: translateX(-8%) scale(1); }
-		to { transform: translateX(8%) scale(1.12); }
 	}
 
 	/* On phones the text covers more of the picture, so darken it a little more. */
@@ -248,7 +233,7 @@
 
 	@media (prefers-reduced-motion: no-preference) {
 		.scroll-cue svg {
-			animation: nudge 2.4s ease-in-out infinite;
+			animation: nudge 2.4s ease-in-out 3; /* a few nudges, then still */
 		}
 	}
 
