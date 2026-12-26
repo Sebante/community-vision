@@ -43,7 +43,9 @@ Initial section order (the owner may add, remove or shuffle later):
 
 1. **Hero / landing** (id: `home`)
 2. **Vision** — the main purpose and vision text (id: `vision`)
-3. **Values & key aspects** of the proposed project (id: `values`)
+3. **Values & key aspects** of the proposed project (id: `values`). Owner's choice: "icons in a row" below the
+   picture, each value with a line icon in a cream circle, picked by `icon:` in its file (shield, target,
+   handshake, people, seedling).
 4. **Properties** — example real property listings where the community could be built (id: `properties`)
 5. **People** — some of the people currently interested (id: `people`)
    (Owner's decision: these were one "Properties & People" section; now two sections, each with its
